@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ronak Patel · Flutter Developer</title>
+<meta name="description" content="Paste a job description and see how Ronak Patel's Flutter experience matches it.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;800&family=Source+Sans+3:wght@400;600&family=Fira+Code:wght@400;500&display=swap">
+<style>
+/* Layout: a recruiter tool first (paste a JD, get a match report), then the evidence: apps, experience, skills, contact. */
+:root{--bg:#F5F3EE;--ink:#1C1A17;--muted:#625D55;--surface:#FFFFFF;--line:#DDD8CF;--accent:#2F4BEA;--on-accent:#FFFFFF;--hit:#0E7C55;--hitbg:#E1F2EA;--miss:#A3420F;--missbg:#F8E7DC;
+  --display:"Sora",system-ui,sans-serif;--body:"Source Sans 3",system-ui,sans-serif;--mono:"Fira Code",ui-monospace,Menlo,monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#13120F;--ink:#ECE8E1;--muted:#A39C91;--surface:#1C1A16;--line:#332F28;--accent:#8EA0FF;--on-accent:#13120F;--hit:#5BD6A4;--hitbg:#15302A;--miss:#F2A673;--missbg:#3A2418;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#13120F;--ink:#ECE8E1;--muted:#A39C91;--surface:#1C1A16;--line:#332F28;--accent:#8EA0FF;--on-accent:#13120F;--hit:#5BD6A4;--hitbg:#15302A;--miss:#F2A673;--missbg:#3A2418;color-scheme:dark}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--body)}
+.wrap{max-width:1060px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+header .wrap{display:flex;align-items:center;gap:12px;padding-block:16px;flex-wrap:wrap}
+.name{font:800 18px var(--display)}
+header nav{margin-left:auto;display:flex;gap:4px;flex-wrap:wrap}
+header nav a{color:var(--muted);text-decoration:none;font-size:15px;padding:4px 8px;border-radius:6px}
+header nav a:hover{color:var(--ink);background:var(--surface)}
+.theme{font:400 12px var(--mono);background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:4px 8px;cursor:pointer}
+.hero{padding-block:28px 12px;display:grid;grid-template-columns:minmax(0,1fr);gap:28px}
+.badge{font:500 13px var(--mono);color:var(--hit);background:var(--hitbg);padding:4px 10px;border-radius:999px;display:inline-block}
+h1{font:800 clamp(31px,5vw,56px)/1.05 var(--display);letter-spacing:-.03em;margin:14px 0 12px;text-wrap:balance}
+h1 span{color:var(--accent)}
+.lede{color:var(--muted);margin:0 0 16px;max-width:60ch}
+.cta{display:flex;flex-wrap:wrap;gap:8px}
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:9px 15px;border-radius:9px;font-weight:600;text-decoration:none;border:1px solid var(--line);color:var(--ink);background:var(--surface)}
+.btn.pri{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.tool{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;min-width:0}
+.tool h2{font:800 20px var(--display);margin:0 0 4px}
+.tool p{margin:0 0 10px;color:var(--muted);font-size:15px}
+textarea{width:100%;min-height:150px;resize:vertical;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:14px/1.5 var(--mono);padding:10px}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.go{font:600 15px var(--body);background:var(--accent);color:var(--on-accent);border:0;border-radius:9px;padding:9px 16px;cursor:pointer}
+.ghost{font:600 15px var(--body);background:none;color:var(--ink);border:1px solid var(--line);border-radius:9px;padding:9px 14px;cursor:pointer}
+.report{margin-top:14px;border-top:1px solid var(--line);padding-top:14px}
+.score{display:flex;align-items:center;gap:14px}
+.ring{--p:0;width:74px;height:74px;border-radius:50%;background:conic-gradient(var(--hit) calc(var(--p)*1%),var(--line) 0);display:grid;place-items:center;flex:none}
+.ring b{width:56px;height:56px;border-radius:50%;background:var(--surface);display:grid;place-items:center;font:800 18px var(--display);font-variant-numeric:tabular-nums}
+.score small{color:var(--muted);font-size:14px}
+.group{margin-top:12px}
+.group h3{font:600 12px var(--mono);text-transform:uppercase;letter-spacing:.06em;margin:0 0 6px;color:var(--muted)}
+.pill{display:inline-block;font:500 13px var(--mono);border-radius:999px;padding:2px 9px;margin:0 6px 6px 0}
+.pill.hit{background:var(--hitbg);color:var(--hit)}
+.pill.miss{background:var(--missbg);color:var(--miss)}
+.ev{font-size:14px;color:var(--muted);margin:2px 0}
+section{padding-block:34px}
+h2.sec{font:800 clamp(24px,3.2vw,32px)/1.1 var(--display);margin:0 0 16px;letter-spacing:-.02em}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+@media (max-width:720px){.cards{grid-template-columns:1fr}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;min-width:0}
+.card h3{font:800 18px var(--display);margin:0}
+.card .m{font:400 12px var(--mono);color:var(--muted)}
+.card p{margin:6px 0;color:var(--muted);font-size:16px}
+.card ul{margin:0 0 8px;padding-left:18px;font-size:16px}
+.chip{display:inline-block;font:400 12px var(--mono);border:1px solid var(--line);border-radius:4px;padding:1px 7px;margin:0 5px 5px 0}
+.chip.lit{border-color:var(--hit);color:var(--hit);background:var(--hitbg)}
+.stores{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:6px;--bh:40px}
+.stores:empty{display:none}
+.stores a{display:inline-flex;align-items:center;border-radius:7px;line-height:0;text-decoration:none;transition:transform .15s ease}
+.stores a:hover{transform:translateY(-1px)}
+.stores img{display:block;height:var(--bh);width:auto}
+.stores .android img{height:calc(var(--bh)*1.488);margin:calc(var(--bh)*-.244)} /* Google's badge image has clear space built in: crop it so both badges are the same height */
+.stores span{display:none}
+/* If a badge image can't load (offline), show a plain text button instead */
+.stores a.fb{line-height:1;min-height:var(--bh);padding:0 14px;border:1px solid var(--line);font-weight:600;font-size:14px;color:var(--accent)}
+.stores a.fb img{display:none}
+.stores a.fb span{display:inline}
+@media (pointer:coarse),(max-width:600px){.stores{--bh:44px}}
+@media (prefers-reduced-motion:reduce){.stores a{transition:none}}
+.sk{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px}
+.sk h3{font:600 12px var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:0 0 8px}
+.contact{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media (max-width:620px){.contact{grid-template-columns:1fr}}
+.contact a{color:var(--accent);font-weight:600;overflow-wrap:anywhere}
+.contact .card{position:relative}
+.contact a::after{content:"";position:absolute;inset:0;border-radius:12px} /* whole card is the tap target */
+footer{padding-block:24px max(40px,env(safe-area-inset-bottom,0px));color:var(--muted);font-size:14px;border-top:1px solid var(--line)}
+/* Hero showcase: a decorative phone cycling through the published apps (wide screens only) */
+@property --c{syntax:'<color>';inherits:true;initial-value:#2F4BEA}
+.showcase{display:none;position:relative;padding:6px 0 2px;transition:--c .8s ease}
+@media (min-width:760px){
+  .intro{display:grid;grid-template-columns:minmax(0,1fr) 340px;column-gap:48px;align-items:center}
+  .showcase{display:block}
+}
+.showcase .glow,.showcase .orbit{position:absolute;left:50%;top:47%;translate:-50% -50%;border-radius:50%}
+.showcase .glow{width:320px;height:320px;background:radial-gradient(closest-side,color-mix(in srgb,var(--c) 30%,transparent),transparent)}
+.showcase .orbit{width:336px;height:336px;border:1px dashed var(--line)}
+.showcase .phone{position:relative;width:212px;height:432px;margin:0 auto;padding:7px;border-radius:38px;background:#141310;box-shadow:inset 0 0 0 1.5px #3A362F,0 36px 60px -30px rgba(20,18,15,.6)}
+.showcase .phone::before,.showcase .phone::after{content:"";position:absolute;width:3px;border-radius:2px;background:#2A2723}
+.showcase .phone::before{right:-2px;top:112px;height:58px}
+.showcase .phone::after{left:-2px;top:96px;height:34px}
+.showcase .screen{position:relative;height:100%;overflow:hidden;border-radius:31px;background:var(--surface)}
+.showcase .cam{position:absolute;z-index:2;top:9px;left:50%;translate:-50% 0;width:9px;height:9px;border-radius:50%;background:#0B0A09;box-shadow:0 0 0 2px #26231F}
+.showcase .scr{position:absolute;inset:0;display:flex;flex-direction:column;opacity:0;transform:translateY(8px);transition:opacity .7s ease,transform .7s ease}
+.showcase .scr.on{opacity:1;transform:none}
+.showcase .sb{flex:none;display:flex;justify-content:space-between;align-items:center;height:28px;padding:0 18px;font:600 10px var(--body);color:var(--ink)}
+.showcase .sig{display:flex;align-items:flex-end;gap:2px}
+.showcase .sig i{width:2.5px;border-radius:1px;background:currentColor}
+.showcase .sig i:nth-child(1){height:4px}
+.showcase .sig i:nth-child(2){height:6px}
+.showcase .sig i:nth-child(3){height:8px}
+.showcase .sig b{width:16px;height:8px;margin-left:4px;padding:1px;border:1px solid currentColor;border-radius:3px;background:linear-gradient(currentColor,currentColor) 0 0/70% 100% no-repeat content-box}
+.showcase .ah{flex:none;display:flex;align-items:center;gap:8px;padding:6px 14px 0}
+.showcase .ic{flex:none;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:var(--c);color:#fff;font:800 11px var(--display)}
+.showcase .ah div{min-width:0}
+.showcase .ah b{display:block;font:800 13px/1.15 var(--display);color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.showcase .ah small{display:block;font:400 9px/1.4 var(--mono);color:var(--muted)}
+.showcase .hc{flex:none;position:relative;overflow:hidden;margin:12px 12px 0;padding:12px;border-radius:14px;color:#fff;background:linear-gradient(140deg,var(--c),color-mix(in srgb,var(--c) 60%,#000))}
+.showcase .hc::after{content:"";position:absolute;right:-26px;top:-26px;width:84px;height:84px;border-radius:50%;background:rgba(255,255,255,.14)}
+.showcase .hc p{position:relative;margin:0;font:600 11.5px/1.35 var(--body)}
+.showcase .lbl{margin:12px 14px 2px;font:500 8.5px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.showcase .r{display:flex;align-items:center;gap:8px;margin:0 14px;padding:7px 0}
+.showcase .r+.r{border-top:1px solid var(--line)}
+.showcase .r i{flex:none;width:22px;height:22px;border-radius:7px;display:grid;place-items:center;font:700 11px var(--body);font-style:normal;background:color-mix(in srgb,var(--c) 15%,var(--surface));color:color-mix(in srgb,var(--c) 75%,var(--ink))}
+.showcase .r span{font:400 11px/1.3 var(--body);color:var(--ink);display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.showcase .tg{display:flex;flex-wrap:wrap;gap:4px;height:18px;margin:8px 14px 0;overflow:hidden}
+.showcase .tg span{font:400 8.5px/14px var(--mono);color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:1px 6px}
+.showcase .sbtn{flex:none;margin:auto 12px 0;height:34px;border-radius:11px;display:grid;place-items:center;background:var(--c);color:#fff;font:600 12px var(--body)}
+.showcase .home{flex:none;width:72px;height:4px;margin:10px auto 8px;border-radius:2px;background:var(--ink);opacity:.22}
+.showcase .dots{display:flex;justify-content:center;gap:6px;margin-top:16px}
+.showcase .dots i{width:6px;height:6px;border-radius:3px;background:var(--line);transition:width .4s ease,background-color .4s ease}
+.showcase .dots i.on{width:18px;background:var(--c)}
+.showcase .float{position:absolute;z-index:3;font:500 12px/1.4 var(--mono);color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:5px 11px;white-space:nowrap;box-shadow:0 10px 24px -14px rgba(20,18,15,.45);animation:bob 6s ease-in-out infinite}
+.showcase .f1{top:18px;left:0;display:flex;align-items:center;gap:6px}
+.showcase .f1 i{width:7px;height:7px;border-radius:50%;background:var(--c)}
+.showcase .f2{top:304px;right:0;color:var(--hit);background:var(--hitbg);border-color:color-mix(in srgb,var(--hit) 25%,transparent);animation-delay:-2s}
+.showcase .f3{top:344px;left:4px;border-radius:8px;animation-delay:-4s}
+.showcase .f3 b{font-weight:500;color:var(--accent)}
+.showcase .f3 em{font-style:normal;color:var(--hit)}
+@keyframes bob{50%{transform:translateY(-5px)}}
+@media (prefers-reduced-motion:reduce){.showcase,.showcase .scr,.showcase .dots i{transition:none}.showcase .float{animation:none}}
+/* Touch and small screens: 44px tap targets, 16px inputs so iOS doesn't zoom on focus */
+@media (pointer:coarse),(max-width:600px){
+  header nav a{min-height:44px;display:inline-flex;align-items:center}
+  .theme{min-height:40px;padding-inline:12px}
+  .btn,.go,.ghost{min-height:44px}
+  textarea{font-size:16px}
+}
+/* Phones: name + theme on one row, nav in a single row below */
+@media (max-width:600px){
+  body{font-size:16px}
+  header .wrap{display:grid;grid-template-columns:1fr auto;gap:2px 12px;padding-block:10px 2px}
+  .theme{grid-column:2;grid-row:1}
+  header nav{grid-column:1/-1;grid-row:2;margin:0 -8px;justify-content:space-between;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+  header nav a{padding-inline:8px;white-space:nowrap}
+  .hero{padding-block:12px 4px;gap:24px}
+  .tool{padding:16px;border-radius:12px}
+  section{padding-block:28px}
+}
+/* Narrow phones: primary button full width, the other two side by side */
+@media (max-width:480px){
+  .cta,.row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .cta .pri,.row .go{grid-column:1/-1}
+}
+</style>
+</head>
+<body>
+<header><div class="wrap"><span class="name">Ronak Patel</span><nav aria-label="Sections"><a href="#apps">Apps</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#contact">Contact</a></nav><button class="theme" id="theme" type="button">theme</button></div></header>
+<main>
+  <div class="wrap hero">
+    <div class="intro">
+      <div>
+        <span class="badge">Open to work · Immediate joiner</span>
+        <h1>Hiring a Flutter developer? <span>Check the match.</span></h1>
+        <p class="lede" id="lede"></p>
+        <div class="cta"><a class="btn pri" href="resume.pdf" target="_blank" rel="noopener">View resume</a><a class="btn" id="li" target="_blank" rel="noopener">LinkedIn</a><a class="btn" href="#contact">Contact</a></div>
+      </div>
+      <div class="showcase" id="showcase" aria-hidden="true"></div>
+    </div>
+    <div class="tool" aria-labelledby="tool-h">
+      <h2 id="tool-h">Job description match</h2>
+      <p>Paste your job description. I'll show which skills I have, with the apps where I used them, and which ones I haven't worked with yet.</p>
+      <label for="jd" class="m" style="font:500 12px var(--mono);color:var(--muted)">Job description</label>
+      <textarea id="jd"></textarea>
+      <div class="row"><button class="go" id="go" type="button">Check match</button><button class="ghost" id="sample" type="button">Load example</button><button class="ghost" id="clear" type="button">Clear</button></div>
+      <div class="report" id="report" aria-live="polite"></div>
+    </div>
+  </div>
+  <section id="apps"><div class="wrap"><h2 class="sec">Published apps</h2><div class="cards" id="cards"></div></div></section>
+  <section id="experience"><div class="wrap"><h2 class="sec">Experience</h2><div id="jobs"></div><p class="m" style="color:var(--muted)" id="edu"></p></div></section>
+  <section id="skills"><div class="wrap"><h2 class="sec">Skills</h2><div class="sk" id="sk"></div></div></section>
+  <section id="contact"><div class="wrap"><h2 class="sec">Contact</h2><div class="contact" id="ct"></div></div></section>
+</main>
+<footer><div class="wrap">© Ronak Patel · Flutter Developer · Ahmedabad</div></footer>
+<script>
+const ME = {
+  name: "Ronak Patel", role: "Flutter Developer", city: "Ahmedabad, Gujarat, India",
+  years: "4.5", email: "patelronak7698@gmail.com", phone: "+917405602805",
+  linkedin: "https://www.linkedin.com/in/patel-ronak-1572a2134/",
+  summary: "Flutter developer in Ahmedabad with 4.5 years of experience building Android and iOS apps end to end, from architecture to store release, with Firebase, Stripe, Google Maps and CI/CD.",
+  status: "Open to work · Immediate joiner · Remote or office in Ahmedabad"
+};
+const APPS = [
+  { name: "SketchPlay", color: "#1F5BFF", when: "Apr 2024 – Present", platforms: ["iOS","Android"],
+    desc: "Connects athletes with coaches for online and offline training sessions.",
+    points: ["Built end to end: architecture, UI, APIs and store releases","Phone OTP login, Firestore and push notifications","Stripe ticket payments and Google Maps locations"],
+    skills: ["Flutter","Provider","Firebase","Stripe","Google Maps","REST"], play: "https://play.google.com/store/apps/details?id=com.lab3.sketchplay&hl=en_US", appStore: "https://apps.apple.com/us/app/sketchplay/id1606746902" },
+  { name: "Gridiron Gang", color: "#0E8A5F", when: "Sep 2023 – Mar 2024", platforms: ["iOS","Android"],
+    desc: "Football app for live tournament scores, team management and coach tools.",
+    points: ["Live scores and team data through REST APIs","BLoC for real-time scoring and rosters","Stripe event entry and Google Maps venues"],
+    skills: ["Flutter","BLoC","REST","Firebase","Stripe","Google Maps"], play: "", appStore: "" },
+  { name: "Scriv", color: "#C2410C", when: "Mar 2023 – Aug 2023", platforms: ["iOS","Android"],
+    desc: "Gym training app with structured programs and progress tracking.",
+    points: ["Stripe monthly subscriptions with renewal and cancellation","Clean, modular architecture","Firebase phone authentication"],
+    skills: ["Flutter","Provider","Stripe","Firebase","REST"], play: "", appStore: "" },
+  { name: "Decision Engine", color: "#7C3AED", when: "Apr 2022 – Mar 2023", platforms: ["iOS"],
+    desc: "Create surveys, collect votes and see results as charts.",
+    points: ["Google, Facebook and Apple sign-in","Firestore real-time sync","Poll result charts in several styles"],
+    skills: ["Flutter","Provider","Firebase","REST"], play: "", appStore: "" }
+];
+const JOBS = [
+  { title: "Flutter Developer", org: "MOBMAXIME Pvt Ltd · Ahmedabad", when: "Jul 2022 – Present", points: [
+    "Shipped 4 production Flutter apps to Google Play and the App Store, owning the full release cycle.",
+    "Integrated REST APIs in every app; BLoC and Provider on a clean architecture.",
+    "Firebase Authentication (Google, Facebook, Apple, phone OTP), Firestore, FCM and Cloud Storage.",
+    "Stripe one-time payments and subscriptions; Google Maps tracking and directions.",
+    "Automated white-label app setup and builds with Azure DevOps, GitHub and GitHub Actions.",
+    "Created custom Claude and Codex skills to automate repeatable development tasks."]},
+  { title: "Flutter Developer Trainee", org: "MOBMAXIME Pvt Ltd · Ahmedabad", when: "Feb 2022 – Jun 2022", points: [
+    "6-month Flutter and Dart training on architecture, widget lifecycle and API integration."]}
+];
+const SKILLS = {
+  "Mobile": ["Flutter","Dart","Android","iOS","Material Design","Cupertino"],
+  "State & architecture": ["BLoC","Provider","Riverpod","GetX","Clean Architecture","MVVM","SOLID"],
+  "Data & APIs": ["REST","JSON","Dio","SQLite","Hive","SharedPreferences"],
+  "Firebase & services": ["Firebase","Firestore","FCM","Push Notifications","Stripe","Google Maps"],
+  "Delivery": ["Git","GitHub Actions","Azure DevOps","Bitbucket","CI/CD","Play Store","App Store"],
+  "Tools & AI": ["Android Studio","Xcode","VS Code","Postman","Figma","Claude","Codex"]
+};
+const EDU = "B.E. Computer Engineering, Apollo Institute of Engineering (GTU), 2019 · CGPA 7.75/10";
+
+document.getElementById('lede').textContent=ME.summary;document.getElementById('li').href=ME.linkedin;
+// Keyword -> skill. "have" = in my experience; "not" = honest gaps.
+const KW=[
+ ['Flutter',/\bflutter\b/i,'have'],['Dart',/\bdart\b/i,'have'],['Android',/\bandroid\b/i,'have'],['iOS',/\bios\b/i,'have'],
+ ['BLoC',/\bbloc\b|\bcubit\b/i,'have'],['Provider',/\bprovider\b/i,'have'],['Riverpod',/\briverpod\b/i,'have'],['GetX',/\bgetx\b/i,'have'],
+ ['Clean Architecture',/clean architecture/i,'have'],['MVVM',/\bmvvm\b/i,'have'],['SOLID',/\bsolid\b/i,'have'],
+ ['REST',/\brest(ful)?\b|\bapi\b|\bapis\b/i,'have'],['JSON',/\bjson\b/i,'have'],['Dio',/\bdio\b/i,'have'],
+ ['SQLite',/\bsqlite\b/i,'have'],['Hive',/\bhive\b/i,'have'],['Firebase',/\bfirebase\b|\bfirestore\b/i,'have'],
+ ['Push Notifications',/push notification|\bfcm\b/i,'have'],['Stripe',/\bstripe\b|payment gateway|payments?\b/i,'have'],
+ ['Google Maps',/google maps|\bmaps\b|location/i,'have'],['Git',/\bgit\b|github|bitbucket|version control/i,'have'],
+ ['CI/CD',/ci\s*\/\s*cd|continuous integration|github actions|azure devops/i,'have'],
+ ['Play Store',/play store|google play/i,'have'],['App Store',/app store/i,'have'],['Agile',/\bagile\b|\bscrum\b/i,'have'],
+ ['Debugging',/debug/i,'have'],['Performance',/performance/i,'have'],['Third-party SDKs',/third[- ]party|\bsdks?\b/i,'have'],
+ ['Kotlin / Java (native)',/\bkotlin\b|\bjava\b/i,'not'],['Swift / SwiftUI (native)',/\bswift(ui)?\b|\buikit\b/i,'not'],
+ ['Automated testing',/unit test|widget test|integration test|\bmockito\b|\btesting\b/i,'not'],['Jenkins',/\bjenkins\b/i,'not'],
+ ['React / React Native',/\breact\b/i,'not'],['WebSockets',/websocket/i,'not'],['Flutter Web',/flutter web/i,'not'],
+ ['Isar',/\bisar\b/i,'not'],['SSL pinning / biometrics',/ssl pinning|biometric/i,'not'],['Fintech / banking domain',/fintech|banking|bfsi|lending/i,'not']];
+const evidence=s=>APPS.filter(a=>a.skills.some(x=>s.toLowerCase().includes(x.toLowerCase())||x.toLowerCase().includes(s.toLowerCase()))).map(a=>a.name);
+const SAMPLE=`We're hiring a Flutter Developer (3-5 years).
+- Strong Flutter and Dart, BLoC or Riverpod
+- REST APIs, JSON, Firebase and push notifications
+- Payment gateway integration and Google Maps
+- Clean Architecture and SOLID
+- Git and CI/CD, Play Store and App Store releases
+- Unit and widget testing is a plus
+- Kotlin or Swift knowledge is a plus`;
+const jd=document.getElementById('jd'),rep=document.getElementById('report');
+jd.value=SAMPLE;
+function check(){const t=jd.value;if(!t.trim()){rep.innerHTML='<p class="ev">Paste a job description first.</p>';return}
+  const hit=[],miss=[];KW.forEach(([n,re,k])=>{if(re.test(t))(k==='have'?hit:miss).push(n)});
+  const total=hit.length+miss.length;
+  if(!total){rep.innerHTML='<p class="ev">I couldn\'t find mobile development skills in that text. Try pasting the requirements section.</p>';return}
+  const pct=Math.round(hit.length/total*100);
+  rep.innerHTML=`<div class="score"><div class="ring" style="--p:${pct}"><b>${pct}%</b></div><div><b>${hit.length} of ${total}</b> skills found in this description are in my experience.<br><small>Based on keywords only. Check my apps below for detail.</small></div></div>
+   <div class="group"><h3>I have</h3>${hit.map(h=>`<span class="pill hit">${h}</span>`).join('')||'<span class="ev">None found</span>'}</div>
+   ${hit.length?`<div class="group"><h3>Where I used them</h3>${hit.map(h=>{const e=evidence(h);return e.length?`<p class="ev"><b>${h}:</b> ${e.join(', ')}</p>`:''}).join('')}</div>`:''}
+   <div class="group"><h3>Not in my experience yet</h3>${miss.map(m=>`<span class="pill miss">${m}</span>`).join('')||'<span class="ev">Nothing. Every skill found is covered.</span>'}</div>`;
+  document.querySelectorAll('.chip[data-s]').forEach(c=>c.classList.toggle('lit',hit.some(h=>h.toLowerCase()===c.dataset.s.toLowerCase())));
+}
+document.getElementById('go').onclick=check;document.getElementById('sample').onclick=()=>{jd.value=SAMPLE;check()};
+document.getElementById('clear').onclick=()=>{jd.value='';rep.innerHTML='';document.querySelectorAll('.chip.lit').forEach(c=>c.classList.remove('lit'));jd.focus()};
+const chip=s=>`<span class="chip" data-s="${s}">${s}</span>`;
+// Official store badges: Apple and Google host these images for linking to an app's store page
+const STORE={
+  ios:{src:'https://toolbox.marketingtools.apple.com/api/v2/badges/download-on-the-app-store/black/en-us',w:120,h:40,alt:'Download on the App Store',label:'App Store'},
+  android:{src:'https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png',w:646,h:250,alt:'Get it on Google Play',label:'Google Play'}};
+const store=(k,href)=>{if(!href)return '';const s=STORE[k];return `<a class="${k}" href="${href}" target="_blank" rel="noopener"><img src="${s.src}" width="${s.w}" height="${s.h}" alt="${s.alt}" loading="lazy" onerror="this.parentNode.classList.add('fb')"><span>${s.label}</span></a>`};
+document.getElementById('cards').innerHTML=APPS.map(a=>`<article class="card"><h3>${a.name}</h3><div class="m">${a.platforms.join(' / ')} · ${a.when}</div><p>${a.desc}</p><ul>${a.points.map(p=>`<li>${p}</li>`).join('')}</ul><div>${a.skills.map(chip).join('')}</div><div class="stores">${store('ios',a.appStore)}${store('android',a.play)}</div></article>`).join('');
+document.getElementById('jobs').innerHTML=JOBS.map(j=>`<div class="card" style="margin-bottom:12px"><h3>${j.title}</h3><div class="m">${j.org} · ${j.when}</div><ul style="margin-top:6px">${j.points.map(p=>`<li>${p}</li>`).join('')}</ul></div>`).join('');
+document.getElementById('edu').textContent=EDU;
+document.getElementById('sk').innerHTML=Object.entries(SKILLS).map(([g,l])=>`<div><h3>${g}</h3><div>${l.map(chip).join('')}</div></div>`).join('');
+document.getElementById('ct').innerHTML=`<div class="card"><div class="m">Email</div><a href="mailto:${ME.email}">${ME.email}</a></div><div class="card"><div class="m">Phone</div><a href="tel:${ME.phone}">${ME.phone}</a></div><div class="card"><div class="m">LinkedIn</div><a href="${ME.linkedin}" target="_blank" rel="noopener">linkedin.com/in/patel-ronak-1572a2134</a></div><div class="card"><div class="m">Location</div><b>${ME.city}</b></div>`;
+// Hero showcase: a stylized phone cycling through the published apps (decorative, wide screens only)
+const sc=document.getElementById('showcase');
+const CTA={"SketchPlay":"Book a session","Gridiron Gang":"Live scores","Scriv":"Start workout","Decision Engine":"Create a poll"};
+const initials=n=>(n.match(/[A-Z]/g)||[n[0]]).slice(0,2).join('');
+sc.innerHTML=`<div class="glow"></div><div class="orbit"></div><div class="phone"><div class="screen"><div class="cam"></div>${APPS.map(a=>`<div class="scr" style="--c:${a.color}">
+  <div class="sb"><span>9:30</span><span class="sig"><i></i><i></i><i></i><b></b></span></div>
+  <div class="ah"><span class="ic">${initials(a.name)}</span><div><b>${a.name}</b><small>${a.platforms.join(' · ')}</small></div></div>
+  <div class="hc"><p>${a.desc}</p></div>
+  <div class="lbl">Highlights</div>
+  <div>${a.points.slice(1).map(p=>`<div class="r"><i>✓</i><span>${p}</span></div>`).join('')}</div>
+  <div class="tg">${a.skills.map(s=>`<span>${s}</span>`).join('')}</div>
+  <div class="sbtn">${CTA[a.name]||'Open app'}</div><div class="home"></div></div>`).join('')}</div></div>
+  <div class="dots">${APPS.map(()=>'<i></i>').join('')}</div>
+  <span class="float f1"><i></i>${[...new Set(APPS.flatMap(a=>a.platforms))].join(' · ')}</span>
+  <span class="float f2">✓ ${APPS.length} apps shipped</span>
+  <span class="float f3"><b>await</b> <em>ship</em>(app);</span>`;
+const scrs=sc.querySelectorAll('.scr'),dots=sc.querySelectorAll('.dots i'),calm=matchMedia('(prefers-reduced-motion: reduce)');
+let cur=0;
+const show=i=>{[scrs,dots].forEach(l=>{l[cur].classList.remove('on');l[i].classList.add('on')});cur=i;sc.style.setProperty('--c',APPS[i].color)};
+show(0);
+setInterval(()=>{if(!document.hidden&&!calm.matches&&sc.offsetParent)show((cur+1)%APPS.length)},3200);
+check();
+const root=document.documentElement,order=['auto','dark','light'];let th='auto';try{th=localStorage.getItem('theme')||'auto'}catch{}
+const apply=x=>{x==='auto'?root.removeAttribute('data-theme'):root.setAttribute('data-theme',x);document.getElementById('theme').textContent='theme: '+x};apply(th);
+document.getElementById('theme').onclick=()=>{th=order[(order.indexOf(th)+1)%3];apply(th);try{localStorage.setItem('theme',th)}catch{}};
+</script>
+</body>
+</html>
